@@ -1,0 +1,10 @@
+services:
+  rag-api:
+    build: .
+    ports:
+      - "8000:8000"
+    env_file: .env
+    volumes:
+      # persist the FAISS index between restarts
+      - ./faiss_index:/app/faiss_index
+    restart: unless-stopped
